@@ -155,7 +155,8 @@ import_certs_to_wsl() {
                 mv "$cert.pem" "$cert"  # Replace original with PEM version
             else
                 log ERROR "Failed to convert $(basename "$cert") to PEM; skipping."
-                rm -f "$cert.pem"
+                # Also remove the original, or the copy step below would still install it
+                rm -f "$cert.pem" "$cert"
             fi
         fi
     done
